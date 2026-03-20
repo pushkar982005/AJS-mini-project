@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="RestaurantApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal | Fine Dining & Table Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="BookingController">
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="brand">ETHEREAL</a>
+        <div class="nav-links">
+            <a href="#" ng-click="scrollTo('hero')">Home</a>
+            <a href="#" ng-click="scrollTo('menu')">Menu</a>
+            <a href="#" ng-click="scrollTo('about')">About</a>
+            <a href="#" ng-click="scrollTo('booking')">Book a Table</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1>Experience the Extraordinary</h1>
+        <p>Indulge in a journey of culinary excellence. Located in the heart of the city, Ethereal offers more than just food - it's an orchestration of flavors and ambiance.</p>
+        <a href="#" class="btn-primary" ng-click="scrollTo('booking')">Make a Reservation</a>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section id="menu">
+        <div class="section-title">
+            <h2>Our Signature Dishes</h2>
+            <p>A selection of our most exquisite plates crafted by Michelin chefs.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div ng-repeat="item in menuItems" style="background: var(--bg-card); padding: 2rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">{{item.name}}</h3>
+                    <span style="font-weight: 700;">{{item.price}}</span>
+                </div>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">{{item.desc}}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <div class="section-title">
+            <h2>Book a Table</h2>
+            <p>Secure your spot for an unforgettable evening. Reservations are recommended 24 hours in advance.</p>
+        </div>
+
+        <div class="booking-card">
+            <form ng-submit="submitBooking()" ng-hide="isSubmitted">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <select ng-model="booking.guests">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" ng-model="booking.date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" ng-model="booking.time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" ng-model="booking.name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Phone Number</label>
+                        <input type="tel" ng-model="booking.phone" placeholder="+123 456 7890" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Special Requests (Optional)</label>
+                        <textarea ng-model="booking.specialRequest" rows="4" style="padding: 1rem; background: #252A2D; border: 1px solid #333; color: var(--text-main); border-radius: 4px; border-width: 1px;"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn full-width">Confirm Reservation</button>
+            </form>
+
+            <!-- Success Message -->
+            <div class="success-message" ng-show="isSubmitted">
+                <h3>Reservation Confirmed!</h3>
+                <p>Thank you, {{booking.name}}. We've sent a confirmation to your phone. We're looking forward to seeing you on {{booking.date | date:'fullDate'}}.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ethereal Fine Dining. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
